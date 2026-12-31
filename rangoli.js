@@ -1,4 +1,4 @@
-// A kolam is a line that loops around dots. Between two neighbouring dots the line either
+// A rangoli like this is a line that loops around dots. Between two neighbouring dots the line either
 // crosses (0), runs straight past both (1), or turns back (2). Change one and the whole line reroutes.
 const D=[[1,0],[0,1],[-1,0],[0,-1]],m=n=>(n%4+4)%4
 export function make(size,shape,seed){

@@ -1,10 +1,10 @@
-import {make,trace,sample} from './kolam.js'
+import {make,trace,sample} from './rangoli.js'
 const calm=matchMedia('(prefers-reduced-motion: reduce)')
-for(const canvas of document.querySelectorAll('canvas[data-kolam]')){
-  const ctx=canvas.getContext('2d'),spec=JSON.parse(canvas.dataset.kolam),count=document.querySelector('#count')
+for(const canvas of document.querySelectorAll('canvas[data-rangoli]')){
+  const ctx=canvas.getContext('2d'),spec=JSON.parse(canvas.dataset.rangoli),count=document.querySelector('#count')
   let k=make(...spec),run=0,ratio=1,side=0
   const unit=()=>side/(k.size+.5),at=v=>(v+.75)*unit()
-  // rice flour: a handful of grains dropped along the line, thicker in the middle
+  // powder: a handful of grains dropped along the line, thicker in the middle
   const grains=(x,y,r,n)=>{for(let i=0;i<n;i++){const a=Math.random()*6.283,d=r*Math.random()**.7,s=(.35+Math.random()*.8)*ratio;ctx.globalAlpha=.5+Math.random()*.5;ctx.fillRect(x+Math.cos(a)*d,y+Math.sin(a)*d,s,s)}}
   const dots=()=>{for(const [x,y] of k.dots.values())grains(at(x),at(y),unit()*.075,Math.round(60+unit()*.6))}
   function draw(ms){
@@ -26,5 +26,5 @@ for(const canvas of document.querySelectorAll('canvas[data-kolam]')){
   canvas.addEventListener('pointermove',e=>{canvas.style.cursor=near(e)?'pointer':'default'})
   document.querySelector('#again')?.addEventListener('click',()=>{let n;do n=make(spec[0],spec[1],1+Math.floor(Math.random()*2e9));while(trace(n).length>1);k=n;draw(2600)})
   // pointing at a project redraws the floor with that project's pattern
-  let shown='';for(const a of document.querySelectorAll('a[data-kolam]')){const show=()=>{if(shown===a.dataset.kolam)return;shown=a.dataset.kolam;k=make(...JSON.parse(shown));draw(1300)};a.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&show());a.addEventListener('focus',show)}
+  let shown='';for(const a of document.querySelectorAll('a[data-rangoli]')){const show=()=>{if(shown===a.dataset.rangoli)return;shown=a.dataset.rangoli;k=make(...JSON.parse(shown));draw(1300)};a.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&show());a.addEventListener('focus',show)}
 }
